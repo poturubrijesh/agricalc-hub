@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriCalc Hub – Smart Agriculture Calculators</title>
+  <meta name="description" content="Professional Agriculture Calculators for Students, Farmers, and Agribusinesses."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">AgriCalc<span class="logo-accent">Hub</span></span>
+    </a>
+    <div class="nav-center">
+      <div class="search-wrapper">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="globalSearch" placeholder="Search calculators…" autocomplete="off"/>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">
+        <span class="toggle-icon" id="toggleIcon">🌙</span>
+      </button>
+      <button class="history-btn" id="historyBtn" title="Calculation History">
+        <span>📋</span><span class="history-badge" id="historyBadge">0</span>
+      </button>
+      <button class="nav-hamburger" id="navHamburger">☰</button>
+    </div>
+  </div>
+  <!-- Mobile nav menu -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#fertilizer-tools" onclick="closeMobileNav()">🌿 Fertilizer</a>
+    <a href="#seed-tools" onclick="closeMobileNav()">🌱 Seeds</a>
+    <a href="#spray-tools" onclick="closeMobileNav()">💧 Spray</a>
+    <a href="#area-converters" onclick="closeMobileNav()">📐 Area & Units</a>
+    <a href="#farm-economics" onclick="closeMobileNav()">💰 Economics</a>
+    <a href="#crop-planning" onclick="closeMobileNav()">📅 Crop Planning</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚜 Trusted by 10,000+ Agriculture Professionals</div>
+    <h1 class="hero-title">
+      AgriCalc<span class="hero-accent">Hub</span>
+    </h1>
+    <p class="hero-subtitle">Professional Agriculture Calculators for Students,<br/>Farmers, and Agribusinesses.</p>
+    <div class="hero-buttons">
+      <a href="#calculator-dashboard" class="btn-primary">Start Calculating <span>→</span></a>
+      <a href="#categories" class="btn-secondary">Explore Tools</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Calculators</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Categories</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free & Accurate</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-float hc1">🌾 Fertilizer NPK</div>
+    <div class="hero-card-float hc2">💰 Profit Calculator</div>
+    <div class="hero-card-float hc3">🌱 Seed Rate</div>
+    <div class="hero-card-float hc4">📐 Area Converter</div>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>Calculator <span class="accent">Categories</span></h2>
+      <p>Everything you need for precision agriculture — in one place.</p>
+    </div>
+    <div class="categories-grid">
+      <a href="#fertilizer-tools" class="cat-card cat-green">
+        <div class="cat-icon">🌿</div>
+        <div class="cat-title">Fertilizer Tools</div>
+        <div class="cat-count">4 Calculators</div>
+      </a>
+      <a href="#seed-tools" class="cat-card cat-lime">
+        <div class="cat-icon">🌱</div>
+        <div class="cat-title">Seed Tools</div>
+        <div class="cat-count">3 Calculators</div>
+      </a>
+      <a href="#spray-tools" class="cat-card cat-blue">
+        <div class="cat-icon">💧</div>
+        <div class="cat-title">Spray Tools</div>
+        <div class="cat-count">3 Calculators</div>
+      </a>
+      <a href="#area-converters" class="cat-card cat-gold">
+        <div class="cat-icon">📐</div>
+        <div class="cat-title">Area & Units</div>
+        <div class="cat-count">11 Converters</div>
+      </a>
+      <a href="#farm-economics" class="cat-card cat-brown">
+        <div class="cat-icon">💰</div>
+        <div class="cat-title">Farm Economics</div>
+        <div class="cat-count">4 Calculators</div>
+      </a>
+      <a href="#crop-planning" class="cat-card cat-teal">
+        <div class="cat-icon">📅</div>
+        <div class="cat-title">Crop Planning</div>
+        <div class="cat-count">1 Calculator</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALCULATOR DASHBOARD ===================== -->
+<main class="calculator-dashboard" id="calculator-dashboard">
+  <div class="container">
+
+    <!-- ===== FERTILIZER TOOLS ===== -->
+    <section class="tool-section" id="fertilizer-tools">
+      <div class="section-label"><span class="label-dot green"></span>Fertilizer Tools</div>
+
+      <!-- 1. Fertilizer Requirement Calculator -->
+      <div class="calc-card" id="calc-fertilizer-req">
+        <div class="calc-header">
+          <div class="calc-icon">🌿</div>
+          <div>
+            <h3>Fertilizer Requirement Calculator</h3>
+            <p>Calculate total NPK nutrient requirement for your field.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Total Nutrient = Area × Recommendation per unit">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Field Area</label>
+              <input type="number" id="fr_area" placeholder="e.g. 5" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Unit</label>
+              <select id="fr_unit">
+                <option value="1">Acre</option>
+                <option value="2.47105">Hectare</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>N Recommendation (kg/acre)</label>
+              <input type="number" id="fr_n" placeholder="e.g. 30" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>P Recommendation (kg/acre)</label>
+              <input type="number" id="fr_p" placeholder="e.g. 15" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>K Recommendation (kg/acre)</label>
+              <input type="number" id="fr_k" placeholder="e.g. 15" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcFertReq()">Calculate</button>
+          <div class="result-box" id="fr_result"></div>
+        </div>
+      </div>
+
+      <!-- 2. Fertilizer-to-Bag Converter -->
+      <div class="calc-card" id="calc-bag-converter">
+        <div class="calc-header">
+          <div class="calc-icon">🧺</div>
+          <div>
+            <h3>Fertilizer-to-Bag Converter</h3>
+            <p>Convert nutrient requirement to fertilizer quantity and bag count.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Fertilizer Required = Nutrient ÷ (Nutrient% ÷ 100); Bags = Fertilizer ÷ Bag Weight">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Nutrient Required (kg)</label>
+              <input type="number" id="bag_nutrient" placeholder="e.g. 150" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Nutrient % in Fertilizer</label>
+              <input type="number" id="bag_pct" placeholder="e.g. 46 for Urea" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Bag Weight (kg)</label>
+              <input type="number" id="bag_weight" placeholder="e.g. 50" step="any"/>
+            </div>
+          </div>
+          <div class="quick-presets">
+            <span class="preset-label">Quick Fill:</span>
+            <button class="preset-btn" onclick="setFertPreset(46,'Urea N%')">Urea (46%N)</button>
+            <button class="preset-btn" onclick="setFertPreset(18,'DAP P%')">DAP (18%P)</button>
+            <button class="preset-btn" onclick="setFertPreset(60,'MOP K%')">MOP (60%K)</button>
+            <button class="preset-btn" onclick="setFertPreset(16,'SSP P%')">SSP (16%P)</button>
+          </div>
+          <button class="calc-btn" onclick="calcBagConverter()">Calculate</button>
+          <div class="result-box" id="bag_result"></div>
+        </div>
+      </div>
+
+      <!-- 3. Fertilizer Cost Calculator -->
+      <div class="calc-card" id="calc-fert-cost">
+        <div class="calc-header">
+          <div class="calc-icon">💵</div>
+          <div>
+            <h3>Fertilizer Cost Calculator</h3>
+            <p>Estimate total expenditure on fertilizer purchase.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Total Cost = (Quantity ÷ Bag Weight) × Price per Bag">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Fertilizer Quantity (kg)</label>
+              <input type="number" id="fc_qty" placeholder="e.g. 200" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Price per Bag (₹)</label>
+              <input type="number" id="fc_price" placeholder="e.g. 300" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Bag Weight (kg)</label>
+              <input type="number" id="fc_bagwt" placeholder="e.g. 50" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcFertCost()">Calculate</button>
+          <div class="result-box" id="fc_result"></div>
+        </div>
+      </div>
+
+      <!-- 4. Fertilizer Mixing Calculator -->
+      <div class="calc-card" id="calc-fert-mix">
+        <div class="calc-header">
+          <div class="calc-icon">⚗️</div>
+          <div>
+            <h3>Fertilizer Mixing Calculator</h3>
+            <p>Find quantities of 3 fertilizers to meet required N, P, K.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Uses linear equations: each fertilizer quantity = (Required Nutrient) ÷ (Fertilizer Nutrient %) × 100">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Required N (kg)</label>
+              <input type="number" id="mix_rn" placeholder="e.g. 60" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Required P (kg)</label>
+              <input type="number" id="mix_rp" placeholder="e.g. 30" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Required K (kg)</label>
+              <input type="number" id="mix_rk" placeholder="e.g. 30" step="any"/>
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Fertilizer 1 – N% (e.g. Urea 46%)</label>
+              <input type="number" id="mix_f1" placeholder="e.g. 46" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Fertilizer 2 – P% (e.g. DAP 18%)</label>
+              <input type="number" id="mix_f2" placeholder="e.g. 18" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Fertilizer 3 – K% (e.g. MOP 60%)</label>
+              <input type="number" id="mix_f3" placeholder="e.g. 60" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcFertMix()">Calculate</button>
+          <div class="result-box" id="mix_result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEED TOOLS ===== -->
+    <section class="tool-section" id="seed-tools">
+      <div class="section-label"><span class="label-dot lime"></span>Seed Tools</div>
+
+      <!-- 1. Seed Rate Calculator -->
+      <div class="calc-card" id="calc-seed-rate">
+        <div class="calc-header">
+          <div class="calc-icon">🌱</div>
+          <div>
+            <h3>Seed Rate Calculator</h3>
+            <p>Calculate total seed required for a given area.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Seed Required = Area × Seed Rate per unit">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Area</label>
+              <input type="number" id="sr_area" placeholder="e.g. 10" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Unit</label>
+              <select id="sr_unit">
+                <option value="acre">Acre</option>
+                <option value="hectare">Hectare</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Seed Rate (kg/acre or kg/ha)</label>
+              <input type="number" id="sr_rate" placeholder="e.g. 8" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcSeedRate()">Calculate</button>
+          <div class="result-box" id="sr_result"></div>
+        </div>
+      </div>
+
+      <!-- 2. Germination Adjustment Calculator -->
+      <div class="calc-card" id="calc-germination">
+        <div class="calc-header">
+          <div class="calc-icon">🔬</div>
+          <div>
+            <h3>Germination Adjustment Calculator</h3>
+            <p>Correct seed rate based on actual germination percentage.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Adjusted Seed Rate = Recommended Rate × (100 ÷ Germination %)">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Recommended Seed Rate (kg/acre)</label>
+              <input type="number" id="germ_rate" placeholder="e.g. 8" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Germination % (actual)</label>
+              <input type="number" id="germ_pct" placeholder="e.g. 85" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcGermination()">Calculate</button>
+          <div class="result-box" id="germ_result"></div>
+        </div>
+      </div>
+
+      <!-- 3. Plant Population Calculator -->
+      <div class="calc-card" id="calc-plant-pop">
+        <div class="calc-header">
+          <div class="calc-icon">🌾</div>
+          <div>
+            <h3>Plant Population Calculator</h3>
+            <p>Estimate plant population for given spacing and area.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Population = Area (m²) ÷ (Row Spacing m × Plant Spacing m)">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Area (m²)</label>
+              <input type="number" id="pp_area" placeholder="e.g. 4047 for 1 acre" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Row Spacing (m)</label>
+              <input type="number" id="pp_row" placeholder="e.g. 0.45" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Plant Spacing (m)</label>
+              <input type="number" id="pp_plant" placeholder="e.g. 0.20" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcPlantPop()">Calculate</button>
+          <div class="result-box" id="pp_result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SPRAY TOOLS ===== -->
+    <section class="tool-section" id="spray-tools">
+      <div class="section-label"><span class="label-dot blue"></span>Spray Tools</div>
+
+      <!-- 1. Pesticide Dose Calculator -->
+      <div class="calc-card" id="calc-pesticide">
+        <div class="calc-header">
+          <div class="calc-icon">💧</div>
+          <div>
+            <h3>Pesticide Dose Calculator</h3>
+            <p>Calculate total pesticide required for your field.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Total Dose = Dose per Acre × Total Area">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Dose per Acre (ml or g)</label>
+              <input type="number" id="pd_dose" placeholder="e.g. 200" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Area (Acres)</label>
+              <input type="number" id="pd_area" placeholder="e.g. 5" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Unit</label>
+              <select id="pd_unit">
+                <option value="ml">ml</option>
+                <option value="g">g</option>
+                <option value="L">L</option>
+                <option value="kg">kg</option>
+              </select>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcPesticide()">Calculate</button>
+          <div class="result-box" id="pd_result"></div>
+        </div>
+      </div>
+
+      <!-- 2. Spray Tank Calculator -->
+      <div class="calc-card" id="calc-spray-tank">
+        <div class="calc-header">
+          <div class="calc-icon">🪣</div>
+          <div>
+            <h3>Spray Tank Calculator</h3>
+            <p>Calculate how many tank refills are needed to cover your field.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Refills = Total Spray Volume ÷ Tank Capacity">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Total Spray Volume (L)</label>
+              <input type="number" id="st_vol" placeholder="e.g. 400" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Tank Capacity (L)</label>
+              <input type="number" id="st_tank" placeholder="e.g. 16" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcSprayTank()">Calculate</button>
+          <div class="result-box" id="st_result"></div>
+        </div>
+      </div>
+
+      <!-- 3. Spray Mix Calculator -->
+      <div class="calc-card" id="calc-spray-mix">
+        <div class="calc-header">
+          <div class="calc-icon">🧪</div>
+          <div>
+            <h3>Spray Mix Calculator</h3>
+            <p>How much product to add for a given water volume.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Product Quantity = (Recommended Dose per L) × Total Water Volume">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Recommended Dose (ml or g per L water)</label>
+              <input type="number" id="sm_dose" placeholder="e.g. 2" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Total Water Volume (L)</label>
+              <input type="number" id="sm_water" placeholder="e.g. 200" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Unit</label>
+              <select id="sm_unit">
+                <option value="ml">ml</option>
+                <option value="g">g</option>
+              </select>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcSprayMix()">Calculate</button>
+          <div class="result-box" id="sm_result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AREA & UNIT CONVERTERS ===== -->
+    <section class="tool-section" id="area-converters">
+      <div class="section-label"><span class="label-dot gold"></span>Area & Unit Converters</div>
+
+      <div class="calc-card converter-card" id="calc-converters">
+        <div class="calc-header">
+          <div class="calc-icon">📐</div>
+          <div>
+            <h3>Universal Unit Converter</h3>
+            <p>Real-time conversions for area, weight, volume, length, and temperature.</p>
+          </div>
+        </div>
+        <div class="calc-body">
+          <div class="converter-tabs">
+            <button class="conv-tab active" onclick="switchConvTab('area', this)">Area</button>
+            <button class="conv-tab" onclick="switchConvTab('weight', this)">Weight</button>
+            <button class="conv-tab" onclick="switchConvTab('volume', this)">Volume</button>
+            <button class="conv-tab" onclick="switchConvTab('length', this)">Length</button>
+            <button class="conv-tab" onclick="switchConvTab('temp', this)">Temp</button>
+          </div>
+          <div class="converter-panel active" id="conv-area">
+            <div class="conv-grid" id="area-conv-grid"></div>
+          </div>
+          <div class="converter-panel" id="conv-weight">
+            <div class="conv-grid" id="weight-conv-grid"></div>
+          </div>
+          <div class="converter-panel" id="conv-volume">
+            <div class="conv-grid" id="volume-conv-grid"></div>
+          </div>
+          <div class="converter-panel" id="conv-length">
+            <div class="conv-grid" id="length-conv-grid"></div>
+          </div>
+          <div class="converter-panel" id="conv-temp">
+            <div class="conv-grid" id="temp-conv-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FARM ECONOMICS ===== -->
+    <section class="tool-section" id="farm-economics">
+      <div class="section-label"><span class="label-dot brown"></span>Farm Economics</div>
+
+      <!-- 1. Cost of Cultivation -->
+      <div class="calc-card" id="calc-coc">
+        <div class="calc-header">
+          <div class="calc-icon">🧾</div>
+          <div>
+            <h3>Cost of Cultivation Calculator</h3>
+            <p>Total farming expenditure breakdown.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Total Cost = Seed + Fertilizer + Labour + Irrigation + Machinery costs">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Seed Cost (₹)</label>
+              <input type="number" id="coc_seed" placeholder="e.g. 2000" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Fertilizer Cost (₹)</label>
+              <input type="number" id="coc_fert" placeholder="e.g. 5000" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Labour Cost (₹)</label>
+              <input type="number" id="coc_labour" placeholder="e.g. 3000" step="any"/>
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Irrigation Cost (₹)</label>
+              <input type="number" id="coc_irrig" placeholder="e.g. 1500" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Machinery Cost (₹)</label>
+              <input type="number" id="coc_mach" placeholder="e.g. 2500" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Other Expenses (₹)</label>
+              <input type="number" id="coc_other" placeholder="e.g. 500" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcCOC()">Calculate</button>
+          <div class="result-box" id="coc_result"></div>
+        </div>
+      </div>
+
+      <!-- 2. Profit Calculator -->
+      <div class="calc-card" id="calc-profit">
+        <div class="calc-header">
+          <div class="calc-icon">📈</div>
+          <div>
+            <h3>Profit Calculator</h3>
+            <p>Calculate net profit from revenue and total cost.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Profit = Total Revenue − Total Cost; Profit Margin % = (Profit ÷ Revenue) × 100">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Total Revenue (₹)</label>
+              <input type="number" id="prof_rev" placeholder="e.g. 50000" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Total Cost (₹)</label>
+              <input type="number" id="prof_cost" placeholder="e.g. 25000" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcProfit()">Calculate</button>
+          <div class="result-box" id="prof_result"></div>
+        </div>
+      </div>
+
+      <!-- 3. ROI Calculator -->
+      <div class="calc-card" id="calc-roi">
+        <div class="calc-header">
+          <div class="calc-icon">💹</div>
+          <div>
+            <h3>ROI Calculator</h3>
+            <p>Calculate Return on Investment percentage.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: ROI (%) = ((Profit ÷ Investment) × 100)">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Net Profit (₹)</label>
+              <input type="number" id="roi_profit" placeholder="e.g. 25000" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Total Investment (₹)</label>
+              <input type="number" id="roi_invest" placeholder="e.g. 25000" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcROI()">Calculate</button>
+          <div class="result-box" id="roi_result"></div>
+        </div>
+      </div>
+
+      <!-- 4. Break-Even Calculator -->
+      <div class="calc-card" id="calc-breakeven">
+        <div class="calc-header">
+          <div class="calc-icon">⚖️</div>
+          <div>
+            <h3>Break-Even Calculator</h3>
+            <p>Find minimum units to sell to cover total costs.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Break-Even Quantity = Total Cost ÷ Selling Price per Unit">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Total Cost (₹)</label>
+              <input type="number" id="be_cost" placeholder="e.g. 25000" step="any"/>
+            </div>
+            <div class="input-group">
+              <label>Selling Price per Unit (₹/quintal, ₹/kg)</label>
+              <input type="number" id="be_price" placeholder="e.g. 2500" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcBreakEven()">Calculate</button>
+          <div class="result-box" id="be_result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CROP PLANNING ===== -->
+    <section class="tool-section" id="crop-planning">
+      <div class="section-label"><span class="label-dot teal"></span>Crop Planning</div>
+
+      <div class="calc-card" id="calc-crop-duration">
+        <div class="calc-header">
+          <div class="calc-icon">📅</div>
+          <div>
+            <h3>Crop Duration Calculator</h3>
+            <p>Calculate expected harvest date from sowing date and crop duration.</p>
+          </div>
+          <button class="info-btn" data-tooltip="Formula: Harvest Date = Sowing Date + Crop Duration (Days)">ℹ</button>
+        </div>
+        <div class="calc-body">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Sowing Date</label>
+              <input type="date" id="cd_sow"/>
+            </div>
+            <div class="input-group">
+              <label>Crop Duration (Days)</label>
+              <input type="number" id="cd_dur" placeholder="e.g. 120" step="any"/>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcCropDuration()">Calculate</button>
+          <div class="result-box" id="cd_result"></div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /container -->
+</main>
+
+<!-- ===================== HISTORY PANEL ===================== -->
+<div class="history-overlay" id="historyOverlay" onclick="closeHistory()"></div>
+<aside class="history-panel" id="historyPanel">
+  <div class="history-header">
+    <h3>📋 Calculation History</h3>
+    <div>
+      <button class="clear-history-btn" onclick="clearHistory()">Clear All</button>
+      <button class="close-panel-btn" onclick="closeHistory()">✕</button>
+    </div>
+  </div>
+  <div class="history-list" id="historyList">
+    <div class="history-empty">No calculations yet. Start using a calculator above!</div>
+  </div>
+</aside>
+
+<!-- ===================== TOOLTIP ===================== -->
+<div class="tooltip-popup" id="tooltipPopup"></div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">AgriCalc<span class="logo-accent">Hub</span></span>
+    </div>
+    <p class="footer-tagline">Smart Agriculture Calculators for Students and Farmers</p>
+    <div class="footer-links">
+      <a href="https://instagram.com/siteup.in" target="_blank" rel="noopener" class="footer-btn insta-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163c-3.259 0-3.667.014-4.947.072C5.628.196 4.09.564 2.977 1.677 1.865 2.79 1.497 4.328 1.369 5.748.308 8.053.296 8.461.296 12s.012 3.947.073 5.252c.128 1.42.496 2.958 1.608 4.071 1.113 1.113 2.651 1.481 4.071 1.608C7.333 23.988 7.741 24 12 24s4.667-.012 5.948-.069c1.42-.127 2.958-.495 4.071-1.608 1.112-1.113 1.48-2.651 1.607-4.071.058-1.305.07-1.713.07-5.252s-.012-3.947-.07-5.252c-.127-1.42-.495-2.958-1.607-4.071C21.894.564 20.356.196 18.936.068 17.655.012 17.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="mailto:hello@siteup.in" class="footer-btn contact-btn">
+        ✉ Contact
+      </a>
+    </div>
+    <div class="footer-credit">
+      Built by <strong>SiteUp.in</strong> — Helping Agriculture Businesses Grow Online
+    </div>
+    <div class="footer-copy">© 2025 AgriCalc Hub. All formulas are publicly available agronomic standards.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
